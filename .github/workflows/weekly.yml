@@ -1,0 +1,82 @@
+name: Weekly events
+
+on:
+  schedule:
+    # Wednesdays. Two slots because GitHub uses UTC; the agent only goes ahead
+    # in the slot that is your send_time (send_time in config/delivery.yaml).
+    - cron: "0 17 * * 3"
+    - cron: "0 18 * * 3"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build the page but don't send WhatsApp"
+        type: boolean
+        default: true
+      source:
+        description: "Test only this source (name from sources.yaml), leave empty for a full run"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: weekly-events
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Run the agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
+          WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+          WHATSAPP_PHONE_NUMBER_ID: ${{ secrets.WHATSAPP_PHONE_NUMBER_ID }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+          SCHEDULE: ${{ github.event.schedule }}
+          DRY: ${{ inputs.dry_run }}
+          SOURCE: ${{ inputs.source }}
+        run: |
+          ARGS=""
+          if [ "$DRY" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "$SOURCE" ]; then ARGS="$ARGS --source $SOURCE"; fi
+          python -m agent.run $ARGS
+
+      - name: Show the WhatsApp message
+        if: hashFiles('out/whatsapp.txt') != ''
+        run: cat out/whatsapp.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save event memory
+        if: hashFiles('site/index.html') != ''
+        run: |
+          git config user.name "events-agent"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/events.db
+          git diff --cached --quiet || git commit -m "Weekly run $(date -u +%F)"
+          git push
+
+      - uses: actions/upload-pages-artifact@v4
+        if: hashFiles('site/index.html') != ''
+        with:
+          path: site
+
+      - uses: actions/deploy-pages@v4
+        id: deploy
+        if: hashFiles('site/index.html') != ''

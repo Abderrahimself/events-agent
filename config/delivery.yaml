@@ -1,0 +1,22 @@
+# When and how you get your weekly picks.
+send_day: Wednesday
+send_time: "18:00"          # Morocco time. Also change the cron line in .github/workflows/weekly.yml
+timezone: Africa/Casablanca   # your timezone, for the send time
+language: English            # language for descriptions and reasons
+weekend: [Thursday, Friday, Saturday, Sunday]   # "This weekend" on the page
+
+whatsapp:
+  # dry_run      -> write the message to out/whatsapp.txt only (safe default)
+  # meta_template -> Meta WhatsApp Cloud API, approved template (for the weekly push)
+  # meta_text    -> Meta API free text (only works within 24h after you message the bot)
+  # callmebot    -> free personal service, sends free text to your own number
+  mode: dry_run
+  template_name: weekly_picks
+  template_language: en
+  graph_api_version: v24.0
+  # Your number, the Meta token and IDs are GitHub secrets, never in this file:
+  # WHATSAPP_TO, WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID, CALLMEBOT_APIKEY
+
+page:
+  title: ""                 # empty = built from your cities, e.g. "What's on in Casa & Rabat"
+  url: "https://abderrahimself.github.io/events-agent/"

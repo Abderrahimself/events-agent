@@ -1,0 +1,125 @@
+# Every place the agent looks for events.
+# To add a site: copy an entry, change name and urls, keep kind: page_reader.
+# To pause a site: set enabled: false.
+#
+# kind: page_reader  -> the agent downloads the page and Claude reads the events off it.
+# cities / categories -> hints for Claude about what this source usually lists.
+
+- name: Culturama
+  kind: page_reader
+  urls:
+    - https://culturama.ma/en/explore
+    - https://culturama.ma/villes/casablanca
+  cities: [casablanca, rabat]
+  categories: [culture, cinema]
+  enabled: true
+
+- name: ticket.ma
+  kind: page_reader
+  urls:
+    - https://www.ticket.ma/
+  cities: [casablanca, rabat]
+  categories: [culture]
+  enabled: true
+
+- name: events.ma
+  kind: page_reader
+  urls:
+    - https://events.ma/en/chercher-evenements
+  cities: [casablanca, rabat]
+  categories: [culture]
+  enabled: true
+
+- name: Guichet
+  kind: page_reader
+  urls:
+    - https://guichet.com/ma-fr/event/concerts
+  cities: [casablanca, rabat]
+  categories: [culture]
+  enabled: true
+
+- name: TikiTino
+  kind: page_reader
+  urls:
+    - https://tikitino.ma/en/events/concerts-musique/casablanca
+    - https://tikitino.ma/en/events/concerts-musique/rabat
+    - https://tikitino.ma/en/explore
+  cities: [casablanca, rabat]
+  categories: [culture, tech]
+  enabled: true
+
+- name: Scoop Empire
+  kind: page_reader
+  urls:
+    - https://calendar.scoopempire.com/events/casablanca/
+    - https://calendar.scoopempire.com/events/rabat/
+  cities: [casablanca, rabat]
+  categories: [culture, tech]
+  enabled: true
+
+- name: Morocco Agenda
+  kind: page_reader
+  urls:
+    - https://moroccoagenda.com/villes/casablanca
+    - https://moroccoagenda.com/villes/rabat
+  cities: [casablanca, rabat]
+  categories: [culture]
+  enabled: true
+
+- name: Institut francais Rabat
+  kind: page_reader
+  urls:
+    - https://if-maroc.org/rabat/evenements/
+  cities: [rabat]
+  categories: [culture, cinema]
+  enabled: true
+
+- name: Pathe Maroc
+  kind: page_reader
+  urls:
+    - https://www.pathe.ma/fr/sorties-cinema
+  cities: [casablanca, rabat]
+  categories: [cinema]
+  enabled: true
+
+- name: Cinoche
+  kind: page_reader
+  urls:
+    - https://cinoche.ma/fr/casablanca
+    - https://cinoche.ma/fr/rabat
+  cities: [casablanca, rabat]
+  categories: [cinema]
+  enabled: true
+
+- name: AI Hub Morocco
+  kind: page_reader
+  urls:
+    - https://www.aihub.ma/en/evenements
+  cities: [casablanca, rabat]
+  categories: [tech]
+  enabled: true
+
+# ---- Next to switch on (phase 2) ----
+- name: Luma
+  kind: page_reader
+  urls:
+    - https://luma.com/casablanca
+  cities: [casablanca, rabat]
+  categories: [tech]
+  enabled: false
+
+- name: Fever
+  kind: page_reader
+  urls:
+    - https://feverup.com/en/casablanca/things-to-do
+  cities: [casablanca]
+  categories: [culture]
+  enabled: false
+
+- name: Megarama
+  kind: page_reader
+  urls:
+    - https://casablanca.megarama.ma
+  cities: [casablanca]
+  categories: [cinema]
+  enabled: false

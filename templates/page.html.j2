@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ title }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4ee,#0f1220);--card:light-dark(#ffffff,#1a1e33);--ink:light-dark(#151826,#f1efe9);--mute:light-dark(#5d6070,#a9acbd);
+--blue:#2a44d4;--coral:#ff5a3c;--line:light-dark(#e6e1d6,#2a2f4a);--chip:light-dark(#ece7dc,#252a45)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:22px max(16px,4vw) 0;position:relative;overflow:hidden}
+header svg.zel{position:absolute;right:-40px;top:-30px;width:240px;height:240px;opacity:.18}
+h1{font:800 clamp(30px,8vw,46px)/1.05 Sora,system-ui,sans-serif;margin:0 0 6px;max-width:12ch;position:relative}
+.sub{margin:0 0 18px;opacity:.9;font-size:15px;position:relative}
+.tabs{display:flex;gap:4px;position:relative}
+.tabs button{flex:1;font:600 16px Inter,sans-serif;color:#fff;background:transparent;border:0;border-radius:14px 14px 0 0;padding:12px 6px;min-height:48px;cursor:pointer;opacity:.85}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+.tabs .n{font-size:13px;opacity:.7;margin-left:4px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px max(16px,4vw);display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line)}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px}
+.seg button{font:500 15px Inter,sans-serif;border:0;background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+main{padding:8px max(16px,4vw) 40px;max-width:1240px;margin:0 auto}
+.day{font:800 20px/1.2 Sora,sans-serif;margin:26px 0 12px;display:flex;align-items:baseline;gap:10px}
+.day small{font:500 14px Inter,sans-serif;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 6px 20px rgba(20,24,40,.06)}
+.card.pick{box-shadow:0 0 0 3px var(--coral),0 6px 20px rgba(20,24,40,.08)}
+.poster{height:132px;position:relative;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden}
+.poster svg{position:absolute;inset:0;width:100%;height:100%}
+.poster .k{position:relative;font:600 13px Inter,sans-serif;background:rgba(0,0,0,.28);align-self:flex-start;padding:4px 10px;border-radius:999px}
+.poster .t{position:relative;font:800 22px/1.08 Sora,sans-serif;text-shadow:0 1px 8px rgba(0,0,0,.25);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{position:absolute;right:12px;top:12px;display:flex;gap:6px}
+.tag{font:600 13px Inter,sans-serif;padding:4px 10px;border-radius:999px;background:#fff;color:#151826}
+.tag.so{background:#151826;color:#fff}
+.tag.free,.tag.pk{background:var(--coral);color:#fff}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.when{font-weight:600}
+.where,.desc{color:var(--mute);font-size:15px}
+.why{font-size:15px;font-style:italic}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+.price{font:800 17px Sora,sans-serif}
+.book{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:14px;background:var(--coral);color:#fff;font-weight:600;text-decoration:none;flex:none}
+.book.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.empty{padding:40px 0;color:var(--mute);text-align:center}
+.note{color:var(--mute);font-size:13px;margin-top:30px}
+.note b{color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header>
+<svg class="zel" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.5"><path d="M50 4 61 39 96 50 61 61 50 96 39 61 4 50 39 39Z"/><path d="M17 17 50 30 83 17 70 50 83 83 50 70 17 83 30 50Z"/><circle cx="50" cy="50" r="12"/></g></svg>
+<h1>{{ title }}</h1>
+<p class="sub" id="sub"></p>
+<div class="tabs" role="tablist" id="tabs"></div>
+</header>
+<div class="bar">
+<div class="seg" id="f-city"></div>
+<div class="seg" id="f-when"><button data-v="wk" aria-pressed="true">This weekend</button><button data-v="later" aria-pressed="false">Later</button></div>
+</div>
+<main id="list"></main>
+<main><p class="note" id="note"></p></main>
+<script>
+{
+const D={{ data|tojson }};
+const E=D.events;
+const pal={Concert:["#2a44d4","#6c3fd1"],Festival:["#2a44d4","#c2185b"],Comedy:["#ff5a3c","#ff9a3c"],Theatre:["#c2185b","#ff5a3c"],Dance:["#c2185b","#7b3fd1"],Musical:["#c2185b","#7b3fd1"],Party:["#151826","#2a44d4"],Family:["#ffb020","#ff5a3c"],Market:["#d84315","#ffb020"],Football:["#0e7a5f","#1f9e7a"],Exhibition:["#0f6e8c","#2a44d4"],Talk:["#0f6e8c","#2a44d4"],Workshop:["#0e7a5f","#0f6e8c"]};
+const catPal={cinema:["#151826","#c2185b"],tech:["#2a44d4","#0f6e8c"]};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const d0=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fmt=s=>d0(s).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"});
+const short=s=>d0(s).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+const cityName=Object.fromEntries(D.cities.map(c=>[c.id,c.label]));
+const st={cat:D.categories[0].id,city:"all",when:"wk"};
+try{Object.assign(st,JSON.parse(localStorage.getItem("cr-ev2")||"{}"))}catch(e){}
+if(!D.categories.some(c=>c.id===st.cat))st.cat=D.categories[0].id;
+const showDate=e=>e.date<D.today?D.today:e.date;
+const inWhen=e=>{const s=showDate(e);return st.when==="wk"?s<=D.weekend_end:s>D.weekend_end};
+const inCity=e=>st.city==="all"||e.city===st.city;
+const art=(e,i)=>{const p=e.category==="culture"?(pal[e.kind]||pal.Concert):(catPal[e.category]||pal.Talk);const r=(i*37)%100;
+return `<svg viewBox="0 0 300 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><rect width="300" height="132" fill="url(#g${i})"/><circle cx="${220+r/3}" cy="${20+r/2}" r="70" fill="#fff" opacity=".1"/><circle cx="${250-r/4}" cy="120" r="44" fill="#000" opacity=".12"/><path d="M${150+r} 0l40 40-40 40-40-40z" fill="#fff" opacity=".08"/></svg>`};
+const card=(e,i)=>{const tags=[];
+ if(e.top_pick)tags.push('<span class="tag pk">Top pick</span>');
+ if(e.sold_out)tags.push('<span class="tag so">Sold out</span>');
+ else if(/^(free|gratuit)/i.test(e.price))tags.push('<span class="tag free">Free</span>');
+ if(e.is_new&&!e.top_pick)tags.push('<span class="tag">New</span>');
+ const when=[e.time,cityName[e.city]].filter(Boolean).join(" · ")+(e.end_date&&e.end_date!==e.date?` · until ${short(e.end_date)}`:"");
+ const price=e.price?(/^\d/.test(e.price)?"From "+e.price:e.price):"Price on site";
+ const cta=e.sold_out?"See page":(e.category==="cinema"?"Details":(e.category==="tech"?"Register":"Book"));
+ const link=e.booking_url?`<a class="book${e.sold_out||e.category!=="culture"?" ghost":""}" href="${esc(e.booking_url)}" target="_blank" rel="noopener">${cta}</a>`:"";
+ return `<article class="card${e.top_pick?" pick":""}"><div class="poster">${art(e,i)}<span class="k">${esc(e.kind)}</span><span class="tags">${tags.join("")}</span><div class="t">${esc(e.title)}</div></div><div class="body"><div class="when">${esc(when)}</div><div class="where">${esc(e.venue)}</div>${e.reason&&e.top_pick?`<div class="why">${esc(e.reason)}</div>`:""}<div class="desc">${esc(e.description)}</div><div class="foot"><span class="price">${esc(price)}</span>${link}</div></div></article>`};
+const tabs=document.getElementById("tabs");
+tabs.innerHTML=D.categories.map(c=>`<button role="tab" data-cat="${esc(c.id)}">${esc(c.label)}<span class="n"></span></button>`).join("");
+document.getElementById("f-city").innerHTML='<button data-v="all">Both</button>'+D.cities.map(c=>`<button data-v="${esc(c.id)}">${esc(c.label)}</button>`).join("");
+const list=document.getElementById("list");
+const render=()=>{
+ tabs.querySelectorAll("button").forEach(b=>{b.setAttribute("aria-selected",b.dataset.cat===st.cat);b.querySelector(".n").textContent=E.filter(e=>e.category===b.dataset.cat&&inCity(e)&&inWhen(e)).length});
+ document.querySelectorAll("#f-city button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.city));
+ document.querySelectorAll("#f-when button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.when));
+ document.getElementById("sub").textContent=st.when==="wk"?`This weekend, ${short(D.weekend_start)} to ${short(D.weekend_end)}`:`After the weekend, up to ${short(D.until)}`;
+ const xs=E.filter(e=>e.category===st.cat&&inCity(e)&&inWhen(e)).sort((a,b)=>showDate(a).localeCompare(showDate(b))||(b.top_pick-a.top_pick)||String(a.time).localeCompare(String(b.time)));
+ if(!xs.length){list.innerHTML='<p class="empty">Nothing found for this filter yet.</p>';return}
+ const days=[...new Set(xs.map(showDate))];let i=0;
+ list.innerHTML=days.map(d=>{const g=xs.filter(e=>showDate(e)===d);return `<h2 class="day">${esc(fmt(d))}<small>${g.length} event${g.length>1?"s":""}</small></h2><div class="grid">${g.map(e=>card(e,i++)).join("")}</div>`}).join("");
+ try{localStorage.setItem("cr-ev2",JSON.stringify(st))}catch(e){}
+};
+tabs.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){st.cat=b.dataset.cat;render()}});
+document.getElementById("f-city").addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){st.city=b.dataset.v;render()}});
+document.getElementById("f-when").addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){st.when=b.dataset.v;render()}});
+const broken=D.health.filter(h=>h.flag);
+document.getElementById("note").innerHTML=`Updated ${esc(D.generated)} from ${D.health.length} sources: ${D.health.map(h=>esc(h.source)+" ("+h.events+")").join(", ")}.`+(broken.length?` <b>Needs a look:</b> ${broken.map(h=>esc(h.source)).join(", ")} found nothing${broken.some(h=>h.error)?" or failed":""}.`:"")+" Check times on the booking page before you go.";
+render();
+}
+</script>
+</body>
+</html>

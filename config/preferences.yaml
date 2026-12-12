@@ -1,0 +1,30 @@
+# Your tastes, in plain words. Claude reads this when it picks your top events.
+# Draft based on our chat: edit freely.
+
+about_me: >
+  I live between Casablanca and Rabat and work in tech.
+  I want to discover good things to do, mostly on weekends, plus tech events on any day.
+
+likes:
+  culture:
+    - Live concerts: jazz, Gnawa, rap, electronic music
+    - Big music festivals
+    - Art exhibitions and openings
+    - Theatre, stand-up and dance
+    - Club nights and DJ parties
+  cinema:
+    - Big new releases at Pathe and Megarama
+    - Moroccan and Arab films
+    - Film festivals
+    - Special screenings with the director or a talk
+    - Classic, cult and open-air screenings
+  tech:
+    - AI meetups and talks
+    - Startup pitch nights and demo days
+    - Founder and investor networking
+    - Hackathons and developer conferences
+    - Entrepreneurship panels and programme launches
+
+never_show: []          # e.g. [kids shows, religious events]
+max_price: null         # e.g. 500 hides anything dearer (in each city's own currency)
+top_picks_per_category: 3

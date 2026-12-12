@@ -1,0 +1,15 @@
+# The tabs on your weekly page. Claude uses "describe" to sort each event.
+# look_ahead_days: how far ahead to show events in this category.
+
+- id: culture
+  label: Culture
+  describe: Concerts, festivals, exhibitions, theatre, comedy and stand-up, dance, parties and club nights, workshops, markets, football matches
+  look_ahead_days: 11
+- id: cinema
+  label: Cinema
+  describe: New film releases, showtimes, film festivals, special screenings and film nights
+  look_ahead_days: 11
+- id: tech
+  label: Tech
+  describe: Tech, AI, startup, entrepreneurship and networking events, conferences, meetups, hackathons, pitch nights
+  look_ahead_days: 14

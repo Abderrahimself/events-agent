@@ -1,0 +1,32 @@
+# Cities to keep, and the nearby places that count as each city.
+- id: casablanca
+  label: Casablanca
+  short: Casa
+  country: Morocco
+  currency: MAD
+  includes: [Casablanca, Casa, Bouskoura, Dar Bouazza, Mohammedia, Ain Diab, Anfa, Maarif]
+- id: rabat
+  label: Rabat
+  short: Rabat
+  country: Morocco
+  currency: MAD
+  includes: [Rabat, Sale, Salé, Temara, Témara, Harhoura, Skhirat, Agdal, Hay Riad]
+# To add a city, uncomment and also add sources that cover it in sources.yaml:
+# - id: marrakech
+#   label: Marrakech
+#   short: Kech
+#   country: Morocco
+#   currency: MAD
+#   includes: [Marrakech, Marrakesh, Guéliz, Hivernage, Palmeraie]
+# - id: tanger
+#   label: Tangier
+#   short: Tanger
+#   country: Morocco
+#   currency: MAD
+#   includes: [Tanger, Tangier, Tanja, Asilah]
+# - id: paris
+#   label: Paris
+#   short: Paris
+#   country: France
+#   currency: EUR
+#   includes: [Paris, Boulogne-Billancourt, Saint-Denis, Montreuil]
